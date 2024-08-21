@@ -8,7 +8,7 @@ import android.location.Location
 
 sealed interface ViewState {
     data object Loading : ViewState
-    data class Success(val data: Location) : ViewState
+    data class Success(val data: Location?) : ViewState
     data object RevokePermission : ViewState
 
 }

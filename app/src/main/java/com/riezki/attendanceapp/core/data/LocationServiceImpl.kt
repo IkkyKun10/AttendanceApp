@@ -26,6 +26,17 @@ class LocationServiceImpl(
     private val locationFusedClient: FusedLocationProviderClient
 ) : LocationService {
 
+    override fun getLocation(onSuccess: (Location) -> Unit) {
+        if (!context.hasLocationPermit()) {
+            return
+        }
+        locationFusedClient
+            .lastLocation
+            .addOnSuccessListener { location ->
+                onSuccess(location)
+            }
+    }
+
     override fun getCurrentLocation(): Flow<Location> {
         return callbackFlow {
             if (!context.hasLocationPermit()) {
@@ -37,8 +48,8 @@ class LocationServiceImpl(
                 return@callbackFlow
             }
 
-            val request = LocationRequest.Builder(1000L)
-                .setIntervalMillis(1000L)
+            val request = LocationRequest.Builder(5000L)
+                .setIntervalMillis(5000L)
                 .setPriority(Priority.PRIORITY_HIGH_ACCURACY)
                 .build()
 
@@ -77,8 +88,8 @@ class LocationServiceImpl(
                 return@callbackFlow
             }
 
-            val request = LocationRequest.Builder(1000L)
-                .setIntervalMillis(1000L)
+            val request = LocationRequest
+                .Builder(5000L)
                 .setPriority(Priority.PRIORITY_HIGH_ACCURACY)
                 .build()
 

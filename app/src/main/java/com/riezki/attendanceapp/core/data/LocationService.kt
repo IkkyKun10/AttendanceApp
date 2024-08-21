@@ -12,4 +12,6 @@ interface LocationService {
     fun getCurrentLocation(): Flow<Location>
 
     fun requestGetLocationUpdates() : Flow<Location>
+
+    fun getLocation(onSuccess: (Location) -> Unit)
 }

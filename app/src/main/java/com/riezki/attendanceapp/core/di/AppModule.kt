@@ -6,6 +6,7 @@ import com.google.android.gms.location.LocationServices
 import com.riezki.attendanceapp.core.data.LocationService
 import com.riezki.attendanceapp.core.data.LocationServiceImpl
 import com.riezki.attendanceapp.domain.GetCurrentLocationUseCase
+import com.riezki.attendanceapp.domain.GetLastLocationUseCase
 import com.riezki.attendanceapp.domain.GetLocationsUpdateUseCase
 import dagger.Module
 import dagger.Provides
@@ -39,5 +40,11 @@ object AppModule {
     @Provides
     fun provideLocationsUpdateUseCase(locationService: LocationService) : GetLocationsUpdateUseCase {
         return GetLocationsUpdateUseCase(locationService)
+    }
+
+    @Singleton
+    @Provides
+    fun provideGetLastLocationUseCase(locationService: LocationService) : GetLastLocationUseCase {
+        return GetLastLocationUseCase(locationService)
     }
 }
